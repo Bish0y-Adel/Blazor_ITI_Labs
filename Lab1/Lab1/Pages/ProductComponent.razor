@@ -1,0 +1,38 @@
+﻿@page "/Products"
+<PageTitle>Products Details</PageTitle>
+
+
+<select class="form form-control" @bind="SelectedCategoryId" @bind:event="oninput" @onchange="FilterByCat">
+    <option value="0"> --- Select ---</option>
+    @foreach (var CatItem in Categories)
+    {
+        <option value="@CatItem.Id">@CatItem.Name</option>
+    }
+</select>
+<br />
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ProdItem in FilteredProducts)
+        {
+            <tr>
+                <td>@ProdItem.Id</td>
+                <td>@ProdItem.Name</td>
+                <td>@ProdItem.Price</td>
+                <td>@ProdItem.CategoryId</td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+
