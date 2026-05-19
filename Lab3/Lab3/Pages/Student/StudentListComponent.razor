@@ -1,0 +1,34 @@
+﻿@page "/students"
+<PageTitle>Student List</PageTitle>
+<h3>StudentListComponent</h3>
+
+@* display students in bootstrab table *@
+
+@if(students!= null)
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var student in students)
+            {
+                <tr>
+                    <td>@student.stFname @student.stLname</td>
+                    <td>@student.stAge</td>
+                    <td>@student.stAddress</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Loading students...</p>
+}
+
+

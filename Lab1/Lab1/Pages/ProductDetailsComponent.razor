@@ -1,0 +1,46 @@
+﻿@page "/products/{Id:int}"
+<PageTitle>Product Details</PageTitle>
+<h3>ProductDetailsComponent</h3>
+
+@if(SelectedProduct == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="card h-50 w-50 shadow-lg border-0 rounded-4 p-3">
+
+        <!-- Product Image -->
+        <img src="images/@SelectedProduct.Image"
+             alt="@SelectedProduct.Name"
+             class="rounded-3 mx-auto d-block w-50"
+             style="max-height:250px; object-fit:contain;" />
+
+        <div class="card-body d-flex flex-column">
+
+            <!-- Product Name -->
+            <h4 class="card-title fw-bold text-primary">
+                @SelectedProduct.Name
+            </h4>
+
+            <!-- Product Description -->
+            <p class="card-text text-muted">
+                High quality product with modern design and excellent performance.
+            </p>
+
+            <!-- Price -->
+            <h5 class="text-success fw-bold mb-3">
+                $@SelectedProduct.Price
+            </h5>
+
+            <!-- Category -->
+            <span class="badge bg-dark mb-3 p-2">
+                Category ID: @SelectedProduct.CategoryId
+            </span>
+            <a class="btn btn-outline-info w-100" href="/Products">Back to List</a>
+
+        </div>
+    </div>
+         
+}
+

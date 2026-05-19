@@ -12,27 +12,64 @@
 <br />
 
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Category</th>
-        </tr>
-    </thead>
-    <tbody>
+<div class="container mt-4">
+
+    <div class="row g-4">
+
         @foreach (var ProdItem in FilteredProducts)
         {
-            <tr>
-                <td>@ProdItem.Id</td>
-                <td>@ProdItem.Name</td>
-                <td>@ProdItem.Price</td>
-                <td>@ProdItem.CategoryId</td>
+            <div class="col-lg-3 col-md-3 col-sm-12">
 
-            </tr>
+                <div class="card h-100 shadow-lg border-0 rounded-4">
+
+                    <!-- Product Image -->
+                    <img src="images/@ProdItem.Image"
+                         class="card-img-top rounded-top-4"
+                         style="height:200px; object-fit:cover;" />
+
+                    <div class="card-body d-flex flex-column">
+
+                        <!-- Product Name -->
+                        <h4 class="card-title fw-bold text-primary">
+                            @ProdItem.Name
+                        </h4>
+
+                        <!-- Product Description -->
+                        <p class="card-text text-muted">
+                            High quality product with modern design and excellent performance.
+                        </p>
+
+                        <!-- Price -->
+                        <h5 class="text-success fw-bold mb-3">
+                            $@ProdItem.Price
+                        </h5>
+
+                        <!-- Category -->
+                        <span class="badge bg-dark mb-3 p-2">
+                            Category ID: @ProdItem.CategoryId
+                        </span>
+
+                        <!-- Buttons -->
+                        <div class="mt-auto d-flex gap-2">
+
+                            
+                                <a class="btn btn-outline-success w-100" href="/Products/@ProdItem.Id">Details</a>
+                            
+
+                            
+                                <a class="btn btn-outline-success w-100" href="/Products/Edit/@ProdItem.Id">Edit</a>
+                           
+                           
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
         }
-    </tbody>
-</table>
 
+    </div>
 
+</div>
